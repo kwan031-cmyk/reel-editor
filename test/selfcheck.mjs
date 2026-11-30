@@ -179,4 +179,14 @@ for (const c of cases) {
   assert.ok(Math.abs(Number(v.duration) - total) < 0.15, `picture ${v.duration}s vs ${total}s`);
   console.log('OK short picture', v.duration, total);
 }
+/* ---- HDR (HLG) input must not leave HDR labels on the 8-bit output ---- */
+{
+  const d = mkdtempSync(join(tmpdir(), 'hlg-')), src = join(d, 'hlg.mp4'), out = join(d, 'out.mp4');
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=180x320:d=1', '-vf', 'format=yuv420p10le,setparams=color_primaries=bt2020:color_trc=arib-std-b67:colorspace=bt2020nc', '-c:v', 'libx264', src]);
+  const tags = (f) => execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=color_space,color_transfer,color_primaries', '-of', 'csv=p=0', f]).toString().trim();
+  assert.match(tags(src), /arib-std-b67/, 'test source is HLG');
+  execFileSync('ffmpeg', ['-v', 'error', ...buildArgs({ clips: [{ path: src, start: 0, dur: 1, hasAudio: false }], keepOrig: false, fit: 'cover', W: 180, H: 320, out }).args]);
+  assert.equal(tags(out), 'bt2020nc,bt709,bt709'); // matrix kept on purpose
+  console.log('OK HDR labels removed');
+}
 console.log('all passed');

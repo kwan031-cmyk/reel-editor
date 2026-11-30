@@ -50,7 +50,8 @@ export function buildArgs({ clips, overlays = [], music, keepOrig, fit, W, H, ou
     // settb: xfade needs identical timebases on both sides
     // tpad: if the picture runs out early, hold its last frame so the clip keeps its length and sound stays in sync
     const v = `[${vi}:v]${scale},setsar=1,fps=30,settb=AVTB,tpad=stop_mode=clone:stop_duration=${t},trim=duration=${t}`;
-    f.push(`${v},format=yuv420p[v${i}]`);
+    // HDR (HLG) labels would stay on the 8-bit output; relabel as normal video (not a tone map). The matrix tag stays: the pixels are not converted
+    f.push(`${v},format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709[v${i}]`);
     if (keepOrig) {
       let ai = vi;
       if (!c.hasAudio) { a.push('-f', 'lavfi', '-t', t, '-i', 'anullsrc=r=44100:cl=stereo'); ai = n++; }
