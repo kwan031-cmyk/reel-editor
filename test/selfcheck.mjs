@@ -112,6 +112,9 @@ const cases = [
   { name: 'transitions new', keepOrig: true, music: null, fit: 'cover', trans: ['circleopen', 'squeezeh'] },
   { name: 'transitions new 2', keepOrig: true, music: null, fit: 'cover', trans: ['wipeleft', 'fadegrays'] },
   { name: 'transitions new 3', keepOrig: true, music: null, fit: 'cover', trans: ['slideup', 'circleclose'] },
+  { name: 'transitions new 4', keepOrig: true, music: null, fit: 'cover', trans: ['slideright', 'slidedown'] },
+  { name: 'transitions new 5', keepOrig: true, music: null, fit: 'cover', trans: ['wiperight', 'wipeup'] },
+  { name: 'transitions new 6', keepOrig: true, music: null, fit: 'cover', trans: ['dissolve', 'pixelize'] },
   { name: 'transitions long', keepOrig: true, music: null, fit: 'cover', trans: ['fade', 'zoomin'], trSec: 0.7 },
 ];
 for (const c of cases) {

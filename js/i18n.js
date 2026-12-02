@@ -88,6 +88,12 @@ const T = [
   ['통통', 'Bounce', 'ぴょんぴょん', '弹跳', 'Rebote'],
   ['흔들흔들', 'Wiggle', 'ゆらゆら', '摇晃', 'Vaivén'],
   ['깜빡깜빡', 'Blink', 'チカチカ', '闪烁', 'Parpadeo'],
+  ['위에서 쏙', 'Drop in', '上からひょい', '从上冒出', 'Bajar'],
+  ['반대편에서 휙', 'Slide from right', '反対からサッ', '从右侧滑入', 'Deslizar desde la derecha'],
+  ['확 커졌다 쏙', 'Zoom settle', 'ドンと大きく', '放大落定', 'Zoom y asentar'],
+  ['툭 떨어지기', 'Drop down', 'ストンと落ちる', '掉落', 'Caer'],
+  ['둥실둥실', 'Float', 'ふわふわ', '飘浮', 'Flotar'],
+  ['두근두근', 'Pulse', 'ドキドキ', '心跳', 'Latido'],
   ['(빈 글자)', '(empty)', '(空)', '(空)', '(vacío)'],
   ['색 {}', 'Colour {}', '色 {}', '颜色 {}', 'Color {}'],
   ['{} · {} · {n}~{n}초', '{} · {} · {n}–{n}s', '{} · {} · {n}~{n}秒', '{} · {} · {n}~{n}秒', '{} · {} · {n}–{n} s'],
@@ -176,7 +182,13 @@ const T = [
   ['위로 밀기', 'Push up', '上へ押す', '向上推', 'Empujar arriba'],
   ['흑백으로 넘기기', 'Through black & white', '白黒で切り替え', '经黑白切换', 'Pasar por blanco y negro'],
   ['납작하게 접기', 'Squash flat', 'ぺしゃんこに畳む', '压扁收起', 'Aplastar'],
-  ...['✂', '◐', '●', '✦', '◎', '⇠', '≋', '⊙', '⊚', '◧', '⇡', '◑', '⊟'].map((i) => Array(5).fill(`${i} {}`)), // icon + transition name in one text
+  ['반대로 휙 밀기', 'Swipe back', '逆にサッと押す', '反向滑走', 'Deslizar al revés'],
+  ['아래로 밀기', 'Push down', '下へ押す', '向下推', 'Empujar abajo'],
+  ['반대로 닦아 내기', 'Wipe back', '逆ワイプ', '反向擦除', 'Barrido inverso'],
+  ['위로 닦아 내기', 'Wipe up', '上へワイプ', '向上擦除', 'Barrido hacia arriba'],
+  ['물감처럼 번지기', 'Dissolve', '絵の具のようににじむ', '像颜料般晕开', 'Disolver'],
+  ['모자이크로 넘기기', 'Mosaic', 'モザイクで切り替え', '马赛克切换', 'Mosaico'],
+  ...['✂', '◐', '●', '✦', '◎', '⇠', '≋', '⊙', '⊚', '◧', '⇡', '◑', '⊟', '⇢', '⇣', '◨', '▥', '✺', '▦'].map((i) => Array(5).fill(`${i} {}`)), // icon + transition name in one text
   ['트랜지션: {} (눌러서 바꾸기)', 'Transition: {} (tap to change)', 'トランジション: {} (押して変更)', '转场: {} (点击更改)', 'Transición: {} (toca para cambiar)'],
   ['{n}번 → {n}번 영상 트랜지션', 'Transition: clip {n} → clip {n}', '{n}番 → {n}番 動画のトランジション', '视频{n} → 视频{n} 的转场', 'Transición: clip {n} → clip {n}'],
   // clips and numbers

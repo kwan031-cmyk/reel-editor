@@ -17,6 +17,12 @@ export const FX = {
   bounce: { dy: '-0.025*abs(sin(2*PI*1.6*T))' },
   shake: { dx: '0.012*sin(2*PI*4*T)' },
   blink: { blink: true },
+  down: { in: 0.3, out: 0.3, dy: '-0.08*pow(1-clip(T/0.45,0,1),3)' },
+  right: { out: 0.3, dx: '0.7*pow(1-clip(T/0.45,0,1),3)' },
+  zoom: { in: 0.1, out: 0.25, s: '1+0.9*pow(1-clip(T/0.35,0,1),2)' },
+  drop: { out: 0.25, dy: '-0.2*pow(1-clip(T/0.5,0,1),2)' },
+  float: { in: 0.3, out: 0.3, dy: '0.012*sin(2*PI*0.7*T)' },
+  pulse: { s: '1+0.07*abs(sin(2*PI*1.2*T))' },
 };
 const fns = { clip: (v, a, b) => Math.min(b, Math.max(a, v)), pow: Math.pow, abs: Math.abs, sin: Math.sin,
   lt: (a, b) => +(a < b), mod: (a, b) => a - b * Math.floor(a / b), if: (c, a, b) => (c ? a : b), PI: Math.PI };

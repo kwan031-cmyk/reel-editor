@@ -20,6 +20,12 @@ export const TRANS = {
   slideup: { icon: '⇡', name: '위로 밀기' },
   fadegrays: { icon: '◑', name: '흑백으로 넘기기' },
   squeezeh: { icon: '⊟', name: '납작하게 접기' },
+  slideright: { icon: '⇢', name: '반대로 휙 밀기' },
+  slidedown: { icon: '⇣', name: '아래로 밀기' },
+  wiperight: { icon: '◨', name: '반대로 닦아 내기' },
+  wipeup: { icon: '▥', name: '위로 닦아 내기' },
+  dissolve: { icon: '✺', name: '물감처럼 번지기' },
+  pixelize: { icon: '▦', name: '모자이크로 넘기기' },
 };
 // Some browsers (iPhone/iPad Safari, data-saver Android) load nothing and paint black until a video has played once.
 // A short muted play-then-pause makes it load; callers seek after this. Already-loaded videos return at once.

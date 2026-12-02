@@ -145,7 +145,8 @@ function setTimes(o, t0, t1) {
 $('#lyText').addEventListener('input', (e) => { curT.text = e.target.value; paintLayer(curT); renderLayerList(); });
 $('#lyTpl').addEventListener('change', (e) => { curT.tpl = e.target.value; curT.font = curT.fill = null; paintPicks(curT); paintLayer(curT); renderLayerList(); });
 const FONTS = { BHS: '굵게', DOH: '깔끔', JUA: '귀엽게', PEN: '손글씨' };
-const FX_NAMES = { none: '그대로', fade: '스르륵', up: '아래에서 쏙', left: '옆에서 휙', pop: '뿅', bounce: '통통', shake: '흔들흔들', blink: '깜빡깜빡' };
+const FX_NAMES = { none: '그대로', fade: '스르륵', up: '아래에서 쏙', left: '옆에서 휙', pop: '뿅', bounce: '통통', shake: '흔들흔들', blink: '깜빡깜빡',
+  down: '위에서 쏙', right: '반대편에서 휙', zoom: '확 커졌다 쏙', drop: '툭 떨어지기', float: '둥실둥실', pulse: '두근두근' };
 $('#lyFx').innerHTML = Object.keys(FX).map((k) => `<button data-fx="${k}">${FX_NAMES[k]}</button>`).join('');
 $('#lyFxAgain').addEventListener('click', () => curT && demoFx(curT));
 $('#lyFx').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || !curT) return; curT.fx = b.dataset.fx; paintPicks(curT); demoFx(curT); });

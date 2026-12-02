@@ -42,6 +42,15 @@ function act(t, a, b, veil, ms) {
     b.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], o)];
   if (t === 'fadegrays') anims = [a.animate([{ filter: 'grayscale(0)' }, { filter: 'grayscale(1)' }], { ...o, duration: ms / 2 }),
     b.animate([{ opacity: 0, filter: 'grayscale(1)' }, { opacity: 0, filter: 'grayscale(1)', offset: 0.4 }, { opacity: 1, filter: 'grayscale(1)', offset: 0.6 }, { opacity: 1, filter: 'grayscale(0)' }], o)];
+  if (t === 'slideright') anims = [a.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(100%)' }], o),
+    b.animate([{ transform: 'translateX(-100%)' }, { transform: 'translateX(0)' }], o)];
+  if (t === 'slidedown') anims = [a.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(100%)' }], o),
+    b.animate([{ transform: 'translateY(-100%)' }, { transform: 'translateY(0)' }], o)];
+  if (t === 'wiperight') anims = [b.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], o)];
+  if (t === 'wipeup') anims = [b.animate([{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], o)];
+  if (t === 'dissolve') anims = [b.animate([{ opacity: 0 }, { opacity: 1 }], { ...o, easing: 'steps(8)' })]; // grainy fade
+  if (t === 'pixelize') anims = [a.animate([{ filter: 'blur(0)' }, { filter: 'blur(18px)' }], { ...o, duration: ms / 2 }), // preview only hints at the mosaic
+    b.animate([{ opacity: 0, filter: 'blur(18px)' }, { opacity: 0, filter: 'blur(18px)', offset: 0.5 }, { opacity: 1, filter: 'blur(18px)', offset: 0.5 }, { opacity: 1, filter: 'blur(0)' }], o)];
   if (t === 'squeezeh') { a.style.zIndex = 3; anims = [a.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }], o)]; }
   // timer fallback: animations may not report "finished" while the page is hidden
   return Promise.race([Promise.all(anims.map((x) => x.finished.catch(() => {}))), new Promise((r) => setTimeout(r, ms + 150))])
